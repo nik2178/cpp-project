@@ -146,5 +146,36 @@ void buyBook(book books[], int &bookCount){
     cout << "Total Price: RM" << fixed << setprecision(2) << totalPrice << "\n";
     cout << "Remaining Stock: " << books[index].stock << "\n";
 }
+void showReport(const Sale sales[], int saleCount) {
+    cout << "\n----- Sales Report (Today) -----\n";
+    if (saleCount == 0) {
+        cout << "No sales recorded.\n";
+        return;
+    }
 
+    cout << left
+         << setw(15) << "ISBN"
+         << setw(28) << "Title"
+         << right
+         << setw(10) << "Qty"
+         << setw(12) << "Unit(RM)"
+         << setw(12) << "Total(RM)" << "\n";
+
+    cout << setfill('-') << setw(77) << "-" << setfill(' ') << "\n";
+
+    double grandTotal = 0.0;
+    for (int i = 0; i < saleCount; ++i) {
+        cout << left
+             << setw(15) << sales[i].ISBN
+             << setw(28) << (sales[i].title.size() > 27 ? sales[i].title.substr(0,27) + "…" : sales[i].title)
+             << right
+             << setw(10) << sales[i].quantity
+             << setw(12) << fixed << setprecision(2) << sales[i].unitPrice
+             << setw(12) << fixed << setprecision(2) << sales[i].total
+             << "\n";
+        grandTotal += sales[i].total;
+    }
+    cout << setfill('-') << setw(77) << "-" << setfill(' ') << "\n";
+    cout << right << setw(49) << "Grand Total: " << setw(12) << fixed << setprecision(2) << grandTotal << "\n";
+}
 
